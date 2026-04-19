@@ -1,0 +1,35 @@
+/* Custom Styles */
+.header-top {
+    background-color: #343a40;
+    color: white;
+    font-size: 0.85rem;
+    padding: 5px 0;
+}
+
+.header-top a {
+    color: white;
+    text-decoration: none;
+    margin-left: 15px;
+}
+
+/* Requirement #2: Mouse Hover Effect */
+.navbar-nav .nav-link {
+    transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #ffc107 !important;
+    border-bottom: 2px solid #ffc107;
+}
+
+.hero-section img {
+    height: 500px;
+    object-fit: cover;
+    filter: brightness(70%);
+}
+
+.footer-big {
+    background: #212529;
+    color: #bbb;
+    padding: 40px 0;
+}

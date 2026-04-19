@@ -1,0 +1,117 @@
+/* --- CUSTOM FONTS --- */
+/* (We are using Lato from Google, but adding a hint of serif to the text for character) */
+body {
+    font-family: 'Lato', sans-serif;
+    letter-spacing: -0.01em;
+}
+
+/* Specific serif accent for the main text */
+.text-serif {
+    font-family: Georgia, 'Times New Roman', Times, serif; /* Creates that slightly classic feel from image_0.png */
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    height: 100vh; /* 100% of the viewport height (fullscreen) */
+    position: relative;
+    overflow: hidden; /* Important for the abstract shape not spilling out */
+    background-color: #030415; /* A very deep, dark blue/black base */
+}
+
+/* Custom Gradient Overlay (for subtle colorful light from left and right) */
+.gradient-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1; /* Sits behind the main content */
+    background: 
+        /* Pinkish light from top-right */
+        radial-gradient(circle at 80% 20%, rgba(255, 182, 193, 0.2) 0%, rgba(255, 182, 193, 0) 60%),
+        /* Light from top-left (the bright light source) */
+        radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 70%),
+        /* Cyan glow from bottom-left */
+        radial-gradient(circle at 10% 80%, rgba(0, 255, 255, 0.1) 0%, rgba(0, 255, 255, 0) 50%);
+}
+
+.hero-content {
+    color: white;
+}
+
+/* --- TYPOGRAPHY AND HIGHLIGHTS --- */
+.highlight-blue {
+    position: relative;
+    color: #00ffff; /* Electric cyan color */
+}
+
+.highlight-blue::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -1px; /* Just under the text */
+    width: 100%;
+    height: 3px;
+    background-color: #00ffff;
+    opacity: 0.8;
+}
+
+.highlight-majestyk {
+    position: relative;
+    background: linear-gradient(120deg, #00f, #ff00ff, #f00); /* Red, purple, blue gradient */
+    -webkit-background-clip: text; /* Closes the gradient inside the text */
+    -webkit-text-fill-color: transparent; /* Makes the text itself transparent to show gradient */
+    display: inline;
+}
+
+.highlight-majestyk::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(to right, #00ffff, #ff00ff);
+}
+
+/* --- THE ABSTRACT GLOWING FIGURE (Right Side) --- */
+.abstract-silhouette-glow {
+    position: relative;
+    width: 450px; /* Adjust size as needed */
+    height: 450px;
+    border-radius: 50%; /* Make it a circle */
+    background: #fff; /* Main white glowing mass */
+    
+    /* This creates the intense white light and subtle cyan/magenta halo */
+    box-shadow: 
+        0 0 100px 50px rgba(255, 255, 255, 0.9), /* Internal glow */
+        10px 10px 150px 20px rgba(0, 255, 255, 0.3), /* External cyan */
+        -10px -10px 150px 20px rgba(255, 0, 255, 0.3); /* External magenta */
+
+    overflow: hidden;
+}
+
+/* --- THE SILHOUETTE INSIDE THE GLOW --- */
+.abstract-silhouette-glow::after {
+    content: "";
+    position: absolute;
+    top: -20%;
+    left: -20%;
+    width: 140%;
+    height: 140%;
+    
+    /* Inverted mask technique to create the figure silhouette */
+    background: radial-gradient(circle at center, transparent 30%, #fff 60%); 
+    
+    /* Gradient line/slash inside the glow */
+    border-right: 5px solid rgba(255, 255, 255, 0.6);
+}
+
+/* Custom Large Button (override Bootstrap outline button) */
+.custom-cta-button {
+    letter-spacing: 0.1em;
+    border-width: 2px;
+}
+
+.custom-cta-button:hover {
+    color: #00ffff;
+    border-color: #00ffff;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
